@@ -1,0 +1,917 @@
+openapi: 3.0.3
+info:
+  title: TPI DAO Backend API
+  version: 1.0.0 (v1)
+  description: API para gestión de pacientes, médicos, turnos, recetas e historias clínicas.
+  x-api-version: v1
+servers:
+  - url: http://localhost:5000
+tags:
+  - name: Pacientes
+    description: Operaciones sobre pacientes (listar, crear, actualizar, eliminar)
+  - name: Médicos
+    description: Operaciones sobre médicos
+  - name: Especialidades
+    description: Operaciones sobre especialidades
+  - name: Horarios
+    description: Operaciones sobre horarios
+  - name: Turnos
+    description: Operaciones sobre turnos
+  - name: Recetas
+    description: Operaciones sobre recetas
+  - name: Historias Clínicas
+    description: Operaciones sobre historias clínicas
+  - name: Localidades
+    description: Operaciones sobre localidades
+  - name: Provincias
+    description: Operaciones sobre provincias
+  - name: Reportes
+    description: Endpoints de reportes y estadísticas
+paths:
+  /api/v1/pacientes/:
+    get:
+      tags:
+        - Pacientes
+      summary: Listar pacientes
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+        - in: query
+          name: apellido
+          schema:
+            type: string
+        - in: query
+          name: nombre
+          schema:
+            type: string
+        - in: query
+          name: nro_documento
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista paginada de pacientes
+    post:
+      tags:
+        - Pacientes
+      summary: Crear paciente
+      responses:
+        '201':
+          description: Paciente creado
+  /api/v1/pacientes/{id}:
+    get:
+      tags:
+        - Pacientes
+      summary: Obtener paciente por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paciente encontrado
+        '404':
+          description: No encontrado
+    put:
+      tags:
+        - Pacientes
+      summary: Actualizar paciente
+      responses:
+        '200':
+          description: Paciente actualizado
+    delete:
+      tags:
+        - Pacientes
+      summary: Eliminar paciente
+      responses:
+        '200':
+          description: Paciente eliminado
+  /api/v1/medicos/:
+    get:
+      tags:
+        - Médicos
+      summary: Listar médicos
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+        - in: query
+          name: matricula
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista paginada de médicos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Medico'
+    post:
+      tags:
+        - Médicos
+      summary: Crear médico
+      responses:
+        '201':
+          description: Médico creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+  /api/v1/medicos/{id}:
+    get:
+      tags:
+        - Médicos
+      summary: Obtener médico por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Médico encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+        '404':
+          description: No encontrado
+    put:
+      tags:
+        - Médicos
+      summary: Actualizar médico
+      responses:
+        '200':
+          description: Médico actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+    delete:
+      tags:
+        - Médicos
+      summary: Eliminar médico
+      responses:
+        '200':
+          description: Médico eliminado
+  /api/v1/especialidades/:
+    get:
+      tags:
+        - Especialidades
+      summary: Listar especialidades
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de especialidades
+    post:
+      tags:
+        - Especialidades
+      summary: Crear especialidad
+      responses:
+        '201':
+          description: Especialidad creada
+  /api/v1/especialidades/{id}:
+    get:
+      tags:
+        - Especialidades
+      summary: Obtener especialidad por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Especialidad encontrada
+    put:
+      tags:
+        - Especialidades
+      summary: Actualizar especialidad
+      responses:
+        '200':
+          description: Especialidad actualizada
+    delete:
+      tags:
+        - Especialidades
+      summary: Eliminar especialidad
+      responses:
+        '200':
+          description: Especialidad eliminada
+  /api/v1/horarios/:
+    get:
+      tags:
+        - Horarios
+      summary: Listar horarios
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de horarios
+    post:
+      tags:
+        - Horarios
+      summary: Crear horario
+      responses:
+        '201':
+          description: Horario creado
+  /api/v1/horarios/{id}:
+    get:
+      tags:
+        - Horarios
+      summary: Obtener horario por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Horario encontrado
+    put:
+      tags:
+        - Horarios
+      summary: Actualizar horario
+      responses:
+        '200':
+          description: Horario actualizado
+    delete:
+      tags:
+        - Horarios
+      summary: Eliminar horario
+      responses:
+        '200':
+          description: Horario eliminado
+  /api/v1/turnos/:
+    get:
+      tags:
+        - Turnos
+      summary: Listar turnos
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+        - in: query
+          name: id_medico
+          schema:
+            type: integer
+        - in: query
+          name: id_paciente
+          schema:
+            type: integer
+        - in: query
+          name: fecha
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Lista paginada de turnos
+    post:
+      tags:
+        - Turnos
+      summary: Crear turno
+      requestBody:
+        description: Datos para crear un turno. El sistema asigna el estado 'Pendiente' automáticamente.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_paciente:
+                  type: integer
+                id_medico:
+                  type: integer
+                fecha:
+                  type: string
+                  format: date
+                hora:
+                  type: string
+                observaciones:
+                  type: string
+                  description: Observaciones adicionales del turno (opcional)
+                id_estado_turno:
+                  type: integer
+                  description: >-
+                    Opcional. No se recomienda enviar: el sistema establecerá 'Pendiente'.
+      responses:
+        '201':
+          description: Turno creado
+  /api/v1/turnos/{id}:
+    get:
+      tags:
+        - Turnos
+      summary: Obtener turno por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Turno encontrado
+        '404':
+          description: No encontrado
+    put:
+      tags:
+        - Turnos
+      summary: Actualizar turno
+      responses:
+        '200':
+          description: Turno actualizado
+    delete:
+      tags:
+        - Turnos
+      summary: Eliminar turno
+      responses:
+        '200':
+          description: Turno eliminado
+  /api/v1/recetas/:
+    get:
+      tags:
+        - Recetas
+      summary: Listar recetas
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+        - in: query
+          name: id_paciente
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de recetas
+    post:
+      tags:
+        - Recetas
+      summary: Crear receta
+      responses:
+        '201':
+          description: Receta creada
+  /api/v1/recetas/{id}:
+    get:
+      tags:
+        - Recetas
+      summary: Obtener receta por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Receta encontrada
+        '404':
+          description: No encontrado
+    put:
+      tags:
+        - Recetas
+      summary: Actualizar receta
+      responses:
+        '200':
+          description: Receta actualizada
+    delete:
+      tags:
+        - Recetas
+      summary: Eliminar receta
+      responses:
+        '200':
+          description: Receta eliminada
+  /api/v1/historias_clinicas/:
+    get:
+      tags:
+        - Historias Clínicas
+      summary: Listar historias clínicas filtradas por paciente
+      parameters:
+        - in: query
+          name: id_paciente
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de historias clínicas
+        '400':
+          description: Parámetro id_paciente requerido o inválido
+    post:
+      tags:
+        - Historias Clínicas
+      summary: Crear historia clínica
+      responses:
+        '201':
+          description: Historia creada
+  /api/v1/historias_clinicas/{id}:
+    get:
+      tags:
+        - Historias Clínicas
+      summary: Obtener historia clínica por id (requiere id_paciente query param)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: id_paciente
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Historia clínica encontrada
+        '400':
+          description: Parámetro id_paciente requerido o inválido
+        '404':
+          description: No encontrado o no pertenece al paciente indicado
+    put:
+      tags:
+        - Historias Clínicas
+      summary: Actualizar historia clínica
+      responses:
+        '200':
+          description: Historia actualizada
+    delete:
+      tags:
+        - Historias Clínicas
+      summary: Eliminar historia clínica
+      responses:
+        '200':
+          description: Historia eliminada
+  /api/v1/localidades/:
+    get:
+      tags:
+        - Localidades
+      summary: Listar localidades
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de localidades
+  /api/v1/localidades/{id}:
+    get:
+      tags:
+        - Localidades
+      summary: Obtener localidad por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Localidad encontrada
+  /api/v1/provincias/:
+    get:
+      tags:
+        - Provincias
+      summary: Listar provincias
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista paginada de provincias
+  /api/v1/provincias/{id}:
+    get:
+      tags:
+        - Provincias
+      summary: Obtener provincia por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Provincia encontrada
+  /api/v1/reports/turnos_por_medico:
+    get:
+      tags:
+        - Reportes
+      summary: "Reporte: turnos por médico (rango de fechas obligatorio)"
+      parameters:
+        - in: query
+          name: fecha_desde
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: fecha_hasta
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: id_medico
+          schema:
+            type: integer
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json,csv,pdf]
+      responses:
+        '200':
+          description: Reporte en el formato solicitado
+          content:
+            application/json:
+              example:
+                - medico_id: 12
+                  medico_nombre: "Dr. Juan Pérez"
+                  fecha: "2025-11-01"
+                  turnos: 5
+                - medico_id: 12
+                  medico_nombre: "Dr. Juan Pérez"
+                  fecha: "2025-11-02"
+                  turnos: 3
+            text/csv:
+              example: |
+                medico_id,medico_nombre,fecha,turnos
+                12,Dr. Juan Pérez,2025-11-01,5
+                12,Dr. Juan Pérez,2025-11-02,3
+            application/pdf:
+              example: "<PDF bytes - binary>"
+  /api/v1/reports/turnos_por_especialidad:
+    get:
+      tags:
+        - Reportes
+      summary: "Reporte: turnos por especialidad (rango de fechas obligatorio)"
+      parameters:
+        - in: query
+          name: fecha_desde
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: fecha_hasta
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json,csv,pdf]
+      responses:
+        '200':
+          description: Reporte en el formato solicitado
+          content:
+            application/json:
+              example:
+                - especialidad_id: 3
+                  especialidad_nombre: "Cardiología"
+                  cantidad: 42
+                - especialidad_id: 5
+                  especialidad_nombre: "Pediatría"
+                  cantidad: 37
+            text/csv:
+              example: |
+                especialidad_id,especialidad_nombre,cantidad
+                3,Cardiología,42
+                5,Pediatría,37
+            application/pdf:
+              example: "<PDF bytes - binary>"
+  /api/v1/reports/pacientes_atendidos:
+    get:
+      tags:
+        - Reportes
+      summary: "Reporte: pacientes atendidos (rango de fechas obligatorio)"
+      parameters:
+        - in: query
+          name: fecha_desde
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: fecha_hasta
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json,csv,pdf]
+      responses:
+        '200':
+          description: Reporte en el formato solicitado
+          content:
+            application/json:
+              example:
+                - paciente_id: 101
+                  nombre: "María García"
+                  dni: "12345678"
+                  fecha_atencion: "2025-11-03"
+                - paciente_id: 102
+                  nombre: "Luis Gómez"
+                  dni: "87654321"
+                  fecha_atencion: "2025-11-04"
+            text/csv:
+              example: |
+                paciente_id,nombre,dni,fecha_atencion
+                101,María García,12345678,2025-11-03
+                102,Luis Gómez,87654321,2025-11-04
+            application/pdf:
+              example: "<PDF bytes - binary>"
+  /api/v1/reports/asistencia_stats:
+    get:
+      tags:
+        - Reportes
+      summary: Estadísticas de asistencia (rango obligatorio)
+      parameters:
+        - in: query
+          name: fecha_desde
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: fecha_hasta
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json,csv,pdf]
+        - in: query
+          name: chart
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Estadísticas (y opcionalmente un gráfico en base64)
+          content:
+            application/json:
+              example:
+                asistio: 124
+                no_asistio: 16
+                total: 140
+                chart_png: "<base64-encoded-png>"
+            text/csv:
+              example: |
+                estado,cantidad
+                asistio,124
+                no_asistio,16
+            application/pdf:
+              example: "<PDF bytes - binary>"
+  /api/v1/reports/list_turnos_por_medico:
+    get:
+      tags:
+        - Reportes
+      summary: Listado detallado de turnos por médico (rango obligatorio)
+      parameters:
+        - in: query
+          name: fecha_desde
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: fecha_hasta
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: id_medico
+          schema:
+            type: integer
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [json,csv,pdf]
+      responses:
+        '200':
+          description: Reporte en el formato solicitado
+          content:
+            application/json:
+              example:
+                - turno_id: 501
+                  medico_id: 12
+                  paciente_id: 101
+                  fecha: "2025-11-01T09:00:00"
+                  estado: "asistio"
+                - turno_id: 502
+                  medico_id: 12
+                  paciente_id: 102
+                  fecha: "2025-11-01T09:30:00"
+                  estado: "no_asistio"
+            text/csv:
+              example: |
+                turno_id,medico_id,paciente_id,fecha,estado
+                501,12,101,2025-11-01T09:00:00,asistio
+                502,12,102,2025-11-01T09:30:00,no_asistio
+            application/pdf:
+              example: "<PDF bytes - binary>"
+components:
+  parameters:
+    FechaDesde:
+      name: fecha_desde
+      in: query
+      required: true
+      schema:
+        type: string
+        format: date
+      description: Fecha inicial del rango (YYYY-MM-DD)
+    FechaHasta:
+      name: fecha_hasta
+      in: query
+      required: true
+      schema:
+        type: string
+        format: date
+      description: Fecha final del rango (YYYY-MM-DD)
+    FormatParam:
+      name: format
+      in: query
+      schema:
+        type: string
+        enum: [json,csv,pdf]
+      description: Formato de exportación
+    IdMedicoParam:
+      name: id_medico
+      in: query
+      schema:
+        type: integer
+      description: Filtrar por ID de médico
+    PageParam:
+      name: page
+      in: query
+      schema:
+        type: integer
+      description: Página para paginación
+    PerPageParam:
+      name: per_page
+      in: query
+      schema:
+        type: integer
+      description: Elementos por página
+  schemas:
+    TurnoState:
+      type: string
+      enum: [Pendiente, Confirmado, Cancelado, Ausente, Completado, Reprogramado]
+      description: Estados posibles de un turno conforme al patrón State
+    TurnoSummary:
+      type: object
+      properties:
+        medico_id:
+          type: integer
+        medico_nombre:
+          type: string
+        fecha:
+          type: string
+          format: date
+        turnos:
+          type: integer
+    TurnoDetail:
+      type: object
+      properties:
+        turno_id:
+          type: integer
+        medico_id:
+          type: integer
+        paciente_id:
+          type: integer
+        fecha:
+          type: string
+          format: date-time
+        hora:
+          type: string
+        estado:
+          type: string
+    EspecialidadCount:
+      type: object
+      properties:
+        especialidad_id:
+          type: integer
+        especialidad_nombre:
+          type: string
+        cantidad:
+          type: integer
+    PacienteAtendido:
+      type: object
+      properties:
+        paciente_id:
+          type: integer
+        nombre:
+          type: string
+        dni:
+          type: string
+        fecha_atencion:
+          type: string
+          format: date
+    AsistenciaStats:
+      type: object
+      properties:
+        asistio:
+          type: integer
+        no_asistio:
+          type: integer
+        total:
+          type: integer
+        chart_png:
+          type: string
+          description: base64-encoded PNG (opcional, presente si se solicitó `chart=true`)
+    Medico:
+      type: object
+      properties:
+        id_medico:
+          type: integer
+        id_tipo_documento:
+          type: integer
+        nro_documento:
+          type: string
+        nombre:
+          type: string
+        apellido:
+          type: string
+        telefono:
+          type: string
+        email:
+          type: string
+        img_url:
+          type: string
+          format: uri
+          description: URL pública a la foto/imagen del médico (opcional)
+        matricula:
+          type: string
+        id_localidad:
+          type: integer

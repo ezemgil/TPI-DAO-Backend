@@ -1,0 +1,28 @@
+<html>
+<body style="font-family:Helvetica, Arial, sans-serif; color:#212529; margin:0; padding:0;">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+        <tr><td style="padding:20px; background:#f6f8fa;">$clinic_logo_html</td></tr>
+        <tr><td style="padding:24px;">
+            <div style="max-width:720px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+                <div style="padding:18px 22px; display:flex; align-items:center;">
+                    $medico_img_html
+                    <div>
+                        <h2 style="margin:0 0 6px 0; font-size:18px; color:#dc3545;">Turno cancelado</h2>
+                        <div style="color:#495057;">Hola $patient_name, lamentamos informarte que tu turno programado para el día <strong>$fecha</strong> a las <strong>$hora</strong> ha sido cancelado por falta de confirmación o reprogramación.</div>
+                    </div>
+                </div>
+                <div style="padding:18px 22px;">
+                    <p style="margin:0 0 12px 0; color:#495057;">Si deseas, puedes solicitar un nuevo turno desde el sistema.</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="$reprogram_url" style="background:#0d6efd; color:#fff; text-decoration:none; padding:10px 14px; border-radius:6px; font-weight:600;">Solicitar nuevo turno</a>
+                    </div>
+                </div>
+                <div style="padding:14px 22px; background:#f8f9fa; color:#6c757d; font-size:12px;">
+                    <div>Recuerda confirmar tus turnos futuros antes del límite de tiempo para evitar cancelaciones automáticas.</div>
+                </div>
+            </div>
+        </td></tr>
+        <tr><td style="padding:18px; font-size:12px; color:#9aa0a6; text-align:center;">Este es un correo generado automáticamente. No responda a este email.</td></tr>
+    </table>
+</body>
+</html>

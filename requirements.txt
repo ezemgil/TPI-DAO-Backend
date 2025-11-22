@@ -1,0 +1,10 @@
+Flask==3.1.2
+flask-cors==5.0.0
+python-dotenv==1.0.0
+reportlab
+flask-swagger-ui==3.36.0
+matplotlib==3.7.2
+aiosmtpd==1.4.6
+cloudinary==1.41.0
+Flask-Mail==0.10.0
+faker
